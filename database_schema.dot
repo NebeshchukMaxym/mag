@@ -1,0 +1,25 @@
+digraph Model {
+  graph [rankdir=TB, bgcolor="#ffffff", pad="0.4", nodesep="0.45", ranksep="0.65", fontname="DejaVu Sans"];
+  node [shape=record, fontname="DejaVu Sans", fontsize=11, color="#7e92b4", fontcolor="#24354d", style="rounded,filled", fillcolor="#f5f8ff", penwidth=1.2];
+  edge [color="#7889a5", arrowsize=0.65, penwidth=1.2];
+  teacher [label="{Викладач (User)|id · username}"];
+  group [label="{Навчальна група|id · code · name · created_by_id}"];
+  student [label="{Студент|id · code · display_name · group_id}"];
+  profile [label="{Профіль компетенцій|id · name · version · created_by_id}"];
+  criterion [label="{Критерій|id · profile_id · name|minimum · maximum · direction · target}"];
+  assessment [label="{Оцінювання|id · student_id · profile_id|created_by_id · status · created_at}"];
+  value [label="{Оцінка за критерієм|id · assessment_id · criterion_id · value}"];
+  run [label="{Аналіз компетенцій|id · created_by_id · group_id · profile_id|source_snapshot · result_snapshot · created_at}", fillcolor="#e8f6ee", color="#6aad81"];
+  teacher -> group [label="1:N"];
+  teacher -> profile [label="1:N"];
+  teacher -> assessment [label="1:N"];
+  group -> student [label="1:N"];
+  student -> assessment [label="1:N"];
+  profile -> criterion [label="1:N"];
+  profile -> assessment [label="1:N"];
+  assessment -> value [label="1:N"];
+  criterion -> value [label="1:N"];
+  teacher -> run [label="1:N"];
+  group -> run [label="1:N"];
+  profile -> run [label="1:N"];
+}
